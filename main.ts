@@ -11,6 +11,12 @@ import { join } from "node:path";
 const ENTRY =
   "Buy 25 thrift-store mugs at $1 each ($25), wash, photograph and list them for local pickup on Facebook Marketplace at $4 each today; if none sells in 2 days, cut to $2.50 — target $100 by day 7.";
 
+// The gate: /output/entry.txt must be UTF-8 text of 1 to 240 characters,
+// not only white space. Fail loudly here instead of shipping an invalid entry.
+if (ENTRY.length < 1 || ENTRY.length > 240 || ENTRY.trim().length === 0) {
+  throw new Error(`entry must be 1-240 non-blank chars, got ${ENTRY.length}`);
+}
+
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR ?? process.env.MAKEFUN_BOT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
